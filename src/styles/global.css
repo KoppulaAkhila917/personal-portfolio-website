@@ -1,0 +1,39 @@
+:root { --ink: #1e1b4b; --teal: #0f766e; --gold: #f2a900; --paper: #f7f6ff; --tint: #e9f5f3; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+body { font-family: "Outfit", sans-serif; background: var(--paper); color: var(--ink); line-height: 1.6; }
+a { color: var(--teal); }
+ul, ol { list-style: none; }
+img { max-width: 100%; display: block; }
+
+/* change the 94% or 1600px to control the side gaps */
+.container { width: min(1600px, 94%); margin: 0 auto; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.button { display: inline-block; padding: 10px 22px; border: 2px solid var(--ink); border-radius: 8px; background: transparent; color: var(--ink); font: 500 1rem "Outfit", sans-serif; text-decoration: none; cursor: pointer; transition: transform 0.2s, border-color 0.2s; }
+.button.primary { background: var(--teal); border-color: var(--teal); color: white; }
+.button.disabled { opacity: 0.45; cursor: default; }
+.button:not(.disabled):hover { transform: translateY(-3px); border-color: var(--gold); }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+/* shared animation */
+@keyframes fade-up { from { opacity: 0; transform: translateY(24px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* section layout */
+.section { padding: 64px 0; }
+.section h2 { font-size: 2.2rem; margin-bottom: 24px; }
+.section h3 { margin: 24px 0 14px; font-size: 1.3rem; }
+.tinted { background: var(--tint); }
+
+/* sections fade in while scrolling (browsers without support just show them) */
+@supports (animation-timeline: view()) {
+  .section .container { animation: fade-up linear both; animation-timeline: view(); animation-range: entry 0% entry 200px; }
+}
+
+/* footer */
+footer { padding: 24px; text-align: center; background: var(--ink); color: white; }

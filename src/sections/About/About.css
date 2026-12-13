@@ -1,0 +1,31 @@
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+.about-text { font-size: 1.2rem; max-width: 55ch; }
+.highlights { margin-top: 24px; }
+.highlights li { padding: 14px 0 14px 18px; border-left: 4px solid var(--gold); margin-bottom: 14px; transition: transform 0.2s; }
+.highlights li:hover { transform: translateX(8px); }
+.highlights strong { display: block; }
+.section .education-title { margin-top: 0; }
+
+/* timeline: a line, a round icon and a card for each study */
+.timeline li { position: relative; display: flex; align-items: center; gap: 20px; padding-bottom: 24px; }
+/* the line joins the middle of one icon to the middle of the next */
+.timeline li::before { content: ""; position: absolute; left: 25px; top: 0; bottom: 0; width: 3px; background: var(--teal); }
+.timeline li:first-child::before { top: calc(50% - 12px); }
+.timeline li:last-child::before { bottom: calc(50% + 12px); }
+.timeline-icon { position: relative; display: grid; place-items: center; flex-shrink: 0; width: 52px; height: 52px; border-radius: 50%; background: var(--teal); color: white; font-size: 1.3rem; }
+.education-card { flex: 1; padding: 22px 24px; background: white; border-radius: 16px; box-shadow: 0 6px 20px #1e1b4b14; transition: transform 0.2s; }
+.education-card:hover { transform: translateY(-5px); }
+.education-card h4 { margin: 12px 0 4px; font-size: 1.25rem; line-height: 1.4; }
+.years { display: inline-block; padding: 3px 12px; background: var(--tint); color: var(--teal); border-radius: 20px; font-weight: 700; font-size: 0.95rem; }
+.score { display: inline-block; margin-top: 12px; padding: 3px 12px; background: #fff1c7; border-radius: 6px; }
+
+@media (max-width: 860px) {
+  .about-grid { grid-template-columns: 1fr; gap: 32px; }
+}
+
+@media (max-width: 500px) {
+  .timeline li { gap: 12px; }
+  .timeline li::before { left: 19px; }
+  .timeline-icon { width: 40px; height: 40px; font-size: 1rem; }
+  .education-card { padding: 16px; }
+}

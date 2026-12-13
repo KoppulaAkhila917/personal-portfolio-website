@@ -1,0 +1,9 @@
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.stats li { display: flex; flex-direction: column; align-items: center; padding: 20px; background: white; border-radius: 12px; }
+.stats strong { font-size: 2rem; color: var(--teal); }
+.calendar { overflow-x: auto; background: white; padding: 20px; border-radius: 12px; }
+.calendar img { min-width: 650px; width: 100%; }
+
+@media (max-width: 600px) {
+  .stats { grid-template-columns: 1fr; }
+}
